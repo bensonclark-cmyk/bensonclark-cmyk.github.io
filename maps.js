@@ -93,16 +93,102 @@ window.MAPS = [
 window.CHALLENGE = {
   year: 2026,
   title: "30 Day Map Challenge",
-  intro: "One map a day for November, built from open data.",
+  intro: "One map a day for November.",
   days: [
     {
-  day: 1,
-  title: "Seismic Pulse of the Philippines: Distribution of M4.5+ Earthquakes (2020-2026)",
-  image: "images/challenge/day01.jpg",
-  description: "Earthquakes of magnitude 4.5 and above from 2020 to 2026.",
-  data: "USGS Earthquakes Hazards Program, NAMRIA",
-  crs: "EPSG:32651",
-  tools: "QGIS"
-}
+      day: 1,
+      title: "Seismic Pulse of the Philippines: Distribution of M4.5+ Earthquakes (2020-2026)",
+      image: "images/challenge/day01.jpg",
+      description: "Earthquakes of magnitude 4.5 and above from 2020 to 2026.",
+      data: "USGS Earthquakes Hazards Program, NAMRIA",
+      crs: "EPSG:32651",
+      tools: "QGIS"
+    },
+    {
+      day: 2,
+      title: "Philippine Submarine Fiber-Optic Cable Network",
+      image: "images/challenge/day02.jpg",
+      description: "Submarine fiber-optic cable routes landing in and passing around the Philippines."
+    },
+    {
+      day: 3,
+      title: "Topographic Morphology of Lake Danao",
+      image: "images/challenge/day03.jpg",
+      description: "Surrounding terrain in 50 m contours (563 to 1,000 m) and lake depth up to 85.8 m. Lake surface of 139.83 ha.",
+      data: "OpenStreetMap contributors, IfSAR 5 m DEM, de la Cruz et al. (2024) Philipp. J. Sci. 153(2)"
+    },
+    {
+      day: 4,
+      title: "The Philippines' Waterfall Hotspots",
+      image: "images/challenge/day04.jpg",
+      description: "Clusters of OSM-mapped waterfalls grouped with DBSCAN using a 15 km search radius. The largest cluster holds 85 waterfalls.",
+      data: "OpenStreetMap contributors (ODbL), NAMRIA Administrative Boundaries"
+    },
+    {
+      day: 5,
+      title: "Intervisibility Lines of Sight: Viewshed Analysis of VSU and Mt. Pangasugan",
+      image: "images/challenge/day05.jpg",
+      description: "What can be seen from the VSU Lower Main Gate compared with the summit of Mt. Pangasugan."
+    },
+    {
+      day: 6,
+      title: "Baybay City from Coarse to Fine Resolution",
+      image: "images/challenge/day06.gif",
+      description: "Satellite imagery of Baybay City sharpening from coarse to fine pixels."
+    },
+    {
+      day: 7,
+      title: "Within Walking Reach",
+      image: "images/challenge/day07.jpg",
+      description: "Areas within a 10-minute walk from four starting points on the VSU campus: Upper Main Gate, Library, Market and Admin Building."
+    },
+    {
+      day: 8,
+      title: "Utopian Leyte: Multi-Hazard Safe Haven Index",
+      image: "images/challenge/day08.jpg",
+      description: "Safe zones on Leyte where elevation is 20 to 400 m, slope is under 15 degrees and the Leyte Fault is more than 1.5 km away.",
+      data: "SRTM 30 m DEM (NASA, USGS), NAMRIA Administrative Boundaries, PHIVOLCS FaultFinder"
+    },
+    {
+      day: 9,
+      title: "Land Cover Change in the Pagbanganan River Basin",
+      image: "images/challenge/day09.gif",
+      description: "Urban, agricultural, forest and water cover across the Pagbanganan River Basin, Baybay City, shown as an animation."
+    },
+    {
+      day: 10,
+      title: "The Geography of AI",
+      image: "images/challenge/day10.jpg",
+      description: "A world map of 40 selected AI data centers and computing facilities across 6 inhabited continents. Made by prompting only.",
+      data: "Epoch AI (2026), operator releases, independent facility reports, Natural Earth",
+      crs: "Robinson"
+    },
+    {
+      day: 11,
+      title: "Average Urban Environmental Noise Levels by Country",
+      image: "images/challenge/day11.jpg",
+      description: "Which countries are the loudest, by average urban environmental noise in decibels.",
+      data: "UNEP Frontiers Report, Worldwide Hearing Index, Natural Earth"
+    },
+    {
+      day: 12,
+      title: "Political Power: Contiguous Cartogram of Philippine Political Dynasties",
+      image: "images/challenge/day12.jpg",
+      description: "Provinces resized and colored by the strength of political dynasties.",
+      data: "Ateneo School of Government (ASoG), PCIJ Dynasty Dataset, NAMRIA Boundaries"
+    },
+    {
+      day: 13,
+      title: "Metro Manila Road Network",
+      image: "images/challenge/day13.gif",
+      description: "Animated road network of Metro Manila."
+    },
+    {
+      day: 14,
+      title: "Map / Territory: Visayas State University, Baybay City, Leyte",
+      image: "images/challenge/day14.jpg",
+      description: "OSM building footprints and roads laid over aerial imagery of the VSU campus, showing where the map meets the territory.",
+      data: "OpenStreetMap contributors, DGE"
+    }
   ]
 };
