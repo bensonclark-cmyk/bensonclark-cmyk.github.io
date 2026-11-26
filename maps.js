@@ -85,6 +85,99 @@ window.MAPS = [
     data: "Sentinel-2 Imagery",
     tools: "QGIS"
   },
+  {
+    title: "Risk Assessment of Water Pipelines Exposed to Landslide Hazard and River Erosion in Visayas State University, Baybay",
+    year: 2026,
+    category: "Coursework",
+    image: "images/vsu-water-pipeline-risk-assessment.jpg",
+    description: "Sections of the VSU Main Campus water pipeline system exposed to landslide hazard and river erosion and expected to fail. Shows the combined result of the analysis, not which hazard affects each segment.",
+    data: "VSU Physical Plant Office pipeline network, class laboratory data, SRTM 30 m DEM, OpenStreetMap, GADM",
+    crs: "UTM Zone 51N, WGS 84",
+    tools: "QGIS"
+  },
+  {
+    title: "Spatial Distribution of Cetacean Stranding Cases in the Philippines (2017-2025)",
+    year: 2026,
+    category: "Project",
+    images: [
+      { src: "images/cetacean-stranding-philippines-1.jpg", caption: "All stranding cases by species, 2017 to 2025" },
+      { src: "images/cetacean-stranding-philippines-2.jpg", caption: "Top five stranded cetacean species" }
+    ],
+    description: "Where cetacean strandings were recorded across the Philippines from 2017 to 2025, by species, with a second map of the five most frequently stranded species."
+  },
+  {
+    title: "Lesion Prevalence by Region in the Philippines",
+    year: 2026,
+    category: "Project",
+    images: [
+      { src: "images/lesion-prevalence-by-region-1.jpg", caption: "Circulatory and vascular lesions" },
+      { src: "images/lesion-prevalence-by-region-2.jpg", caption: "Inflammatory lesions" }
+    ],
+    description: "Regional prevalence of circulatory and vascular lesions and of inflammatory lesions, with unobserved regions shown in white."
+  },
+  {
+    title: "Where the City Still Breathes: Map of the Remaining Vegetation in Metropolitan Manila",
+    year: 2026,
+    category: "Project",
+    image: "images/metro-manila-remaining-vegetation.jpg",
+    description: "Remaining vegetation across the National Capital Region from NDVI, with La Mesa Watershed as one of the largest green spaces left and the region's key water source.",
+    data: "Sentinel-2 imagery (2024), NDVI via Google Earth Engine, GADM",
+    crs: "EPSG:4326",
+    tools: "Google Earth Engine"
+  },
+  {
+    title: "Location Map of Pagbanganan River Basin",
+    year: 2026,
+    category: "Location Map",
+    image: "images/pagbanganan-river-basin-location-map.jpg",
+    description: "The Pagbanganan River Basin in Baybay City, Leyte, with its stream network and elevation from 0 to 1,000 m.",
+    data: "5 m iFSAR DEM, OpenStreetMap (2022), NAMRIA (2023), Bing Satellite",
+    crs: "WGS 84"
+  },
+  {
+    title: "Map of Sitio Kagang and Sitio Tapusok, Brgy. Guadalupe (Utod), Baybay City",
+    year: 2026,
+    category: "Location Map",
+    images: [
+      { src: "images/sitio-kagang-tapusok-1.jpg", caption: "Satellite basemap version" },
+      { src: "images/sitio-kagang-tapusok-2.jpg", caption: "Plain basemap version" }
+    ],
+    description: "Location of Sitio Kagang and Sitio Tapusok in Barangay Utod. Sitio boundaries were digitized from the barangay spot map and are indicative only.",
+    data: "OpenStreetMap (buildings, roads and waterways)",
+    crs: "EPSG:4326"
+  },
+  {
+    title: "Localized Vicinity Map of Taytay Falls in Brgy. Taytay, Majayjay, Laguna",
+    year: 2026,
+    category: "Location Map",
+    image: "images/taytay-falls-vicinity-map.jpg",
+    description: "Taytay Falls and the Taytay Barangay Hall within the barangays and waterways of Majayjay, Laguna.",
+    data: "GADM",
+    crs: "UTM Zone 51N, WGS 84"
+  },
+  {
+    title: "Geographical Map of Cathedral Cave in the Municipality of Hindang, Leyte",
+    year: 2026,
+    category: "Location Map",
+    image: "images/cathedral-cave-hindang.jpg",
+    description: "Location of Cathedral Cave within the Municipality of Hindang, Province of Leyte."
+  },
+  {
+    title: "Landslide Susceptibility Map of Barangay Buaya, Abuyog, Leyte",
+    year: 2026,
+    category: "Location Map",
+    image: "images/buaya-landslide-susceptibility.jpg",
+    description: "Moderate, high and very high rain-induced landslide susceptibility within Barangay Buaya.",
+    data: "1:10,000 rain-induced landslide susceptibility map, MGB-DENR, via Geoportal Philippines (NAMRIA)",
+    crs: "WGS 84"
+  },
+  {
+    title: "Map of Selected Towns in Northwestern Leyte, Eastern Visayas",
+    year: 2026,
+    category: "Location Map",
+    image: "images/northwestern-leyte-towns.jpg",
+    description: "Kananga, Ormoc City, Isabel, Merida, Albuera and Baybay City within the Province of Leyte."
+  },
   // , { title: "...", year: 2025, category: "...", image: "images/...jpg", description: "...", data: "...", crs: "EPSG:...", tools: "...", link: "https://..." }
 ];
 
