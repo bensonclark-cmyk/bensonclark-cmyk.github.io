@@ -94,3 +94,5 @@ dialog{border-top:3px solid var(--accent)}
 .dots button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink);opacity:.28}
 .dots button[aria-current="true"]::before{opacity:1}
 .dots button:focus-visible{outline:2px solid var(--accent);border-radius:50%}
+
+.thumb.multi,.dmain.multi{touch-action:pan-y}
