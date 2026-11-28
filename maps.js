@@ -12,15 +12,6 @@ window.SITE = {
   ],
   facts: ["Based in Baybay City, Leyte", "BS Geodetic Engineering, expected July 2027", "Licensure exam, September 2027", "DOST-SEI scholar"],
 
-  /* The five steps in "How a map gets made" */
-  process: [
-    { title: "Collect", text: "Field surveys, satellite imagery and open or agency data.", tools: ["GNSS", "Sentinel-2", "OpenStreetMap", "KoboToolbox"] },
-    { title: "Process", text: "Clean, georeference and bring every layer into one coordinate system.", tools: ["QGIS", "Google Earth Engine", "ESA SNAP", "WebODM"] },
-    { title: "Analyze", text: "Classification, hazard and multi-criteria analysis, land cover projection.", tools: ["PostGIS", "Python", "GeoSOS-FLUS", "PLUS"] },
-    { title: "Design", text: "Layout, legend, scale and sources arranged for the person reading it.", tools: ["QGIS layouts", "AutoCAD Civil 3D"] },
-    { title: "Deliver", text: "Print-ready maps, interactive web maps and the data behind them.", tools: ["PDF and PNG", "uMap", "Web maps"] }
-  ],
-
   aboutLine: "Field survey training, university GIS work and freelance cartography, alongside four years of open mapping leadership.",
   experience: [
     { when: "Jun to Jul 2026", role: "On-the-job trainee, surveying", org: "SMARTGeo Surveying and Geomatics and ISRAEL J.A. Surveying and Services", place: "Metro Manila, Cavite, Pampanga and Davao City",
@@ -96,7 +87,7 @@ window.MAPS = [
     crs: "EPSG:32651",
     tools: "QGIS"
   },
-   ,
+   
   {
     title: "Land Parcels Map of Poblacion Zone 1, Javier",
     coords: [10.79, 124.94],
@@ -107,7 +98,7 @@ window.MAPS = [
     link: "https://javier-parcels.netlify.app/",
     embed: "https://javier-parcels.netlify.app/"
   },
-   ,
+   
   {
     title: "Land Cover Classification Map of Orion, Bataan",
     coords: [14.62, 120.58],
