@@ -47,7 +47,7 @@ document.addEventListener('keydown',function(ev){if(!dlg.open)return;if(ev.key==
 
 /* lists used by several sections */
 var allMaps=M.slice().sort(function(a,b){return Number(b.year)-Number(a.year)}).map(function(m){return Object.assign({},m,{when:m.year+(m.category?', '+m.category:'')})});
-var done=(C.days||[]).slice().sort(function(a,b){return a.day-b.day}).map(function(d){return Object.assign({},d,{when:'Day '+d.day+' of the '+(C.year?C.year+' ':'')+'30 Day Map Challenge'})});
+var done=(C.days||[]).slice().sort(function(a,b){return a.day-b.day}).map(function(d){return Object.assign({},d,{when:'Day '+d.day+', #30DayMapChallenge'+(C.year?' '+C.year:'')})});
 
 
 var cat='All';
@@ -72,8 +72,15 @@ b.onclick=function(){cat=c;each($('chips').children,function(x){x.setAttribute('
 works();
 
 /* challenge grid */
-$('ctitle').textContent=(C.year?C.year+' ':'')+(C.title||'30 Day Map Challenge');
-$('cintro').textContent=(C.intro||'')+(done.length?' '+done.length+' of 30 done so far.':'');
+/* showcase beside the intro: SITE.showcase lists image paths; each opens its map */
+(function(){var box=$('showcase'),list=S.showcase||[];
+var pool=allMaps.map(function(m,i){return{m:m,items:allMaps,i:i}}).concat(done.map(function(d,i){return{m:d,items:done,i:i}}));
+if(!list.length){box.remove();document.querySelector('.hero').classList.add('solo');return}
+list.slice(0,4).forEach(function(src){var hit=null,gi=0;pool.forEach(function(p){imgs(p.m).forEach(function(x,k){if(!hit&&x.src===src){hit=p;gi=k}})});
+var b=e(hit?'button':'div','tile');if(hit){b.type='button';b.setAttribute('aria-label','Open '+hit.m.title);b.onclick=function(){show(hit.items,hit.i,gi)}}
+var im=e('img');im.src=src;im.alt='';im.loading='eager';im.onerror=function(){b.remove()};b.appendChild(im);box.appendChild(b)})})();
+
+$('ctitle').textContent=C.title||'#30DayMapChallenge';
 for(var n=1;n<=30;n++){(function(n){var idx=-1;done.forEach(function(d,j){if(d.day===n)idx=j});var c;
 if(idx<0){c=e('div','day');c.appendChild(e('b',null,n))}
 else{var f=imgs(done[idx])[0];c=e('button','day');c.type='button';c.title=done[idx].title;c.setAttribute('aria-label','Day '+n+': '+done[idx].title);c.appendChild(pic(f&&f.src,''));c.appendChild(e('b',null,n));c.onclick=function(){show(done,idx)}}

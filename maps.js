@@ -10,6 +10,8 @@ window.SITE = {
   intro: [
     "I make hazard, land cover, coastal and location maps for research, coursework and thesis clients, working from Baybay City, Leyte. I'm open to commissions from students, researchers and local governments."
   ],
+  /* The four map images beside your intro. Use any image path from your maps below. Clicking one opens that map. */
+  showcase: ["images/challenge/day03.jpg", "images/challenge/day08.jpg", "images/metro-manila-remaining-vegetation.jpg", "images/challenge/day12.jpg"],
   facts: ["Based in Baybay City, Leyte", "BS Geodetic Engineering, expected July 2027", "Licensure exam, September 2027", "DOST-SEI scholar"],
 
   aboutLine: "Field survey training, university GIS work and freelance cartography, alongside four years of open mapping leadership.",
@@ -221,8 +223,7 @@ window.MAPS = [
    Add one block to "days" for each finished day. */
 window.CHALLENGE = {
   year: 2026,
-  title: "30 Day Map Challenge",
-  intro: "One map a day for November.",
+  title: "#30DayMapChallenge",
   days: [
     {
       day: 1,
