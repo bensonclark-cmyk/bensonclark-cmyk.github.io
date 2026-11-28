@@ -57,3 +57,18 @@ Common mistakes: a missing comma between blocks, a missing closing quote, or a d
 - Update your email, experience and credentials after anything new (license exam, job, certificate).
 - Replace the example entries in `maps.js` with your own. Delete any example you do not have a real map for.
 - Optional upgrades later: a custom domain, a contact form (Formspree), visit stats (Cloudflare Web Analytics), and a page per map once you have many.
+
+## The redesigned page (November 2026)
+Everything is still edited in `maps.js`. New fields at the top, under `window.SITE`:
+- `headline`, `intro`, `facts`: the big line, paragraph and small pills at the top of the page.
+- `process`: the five steps in "How a map gets made".
+- `experience`: each item has `when`, `role`, `org`, `place` and `points` (a list of short lines). Leave out any you don't need.
+- `highlights`, `credentials`, `toolGroups` (tools grouped by kind), `services`, `brief` (the checklist next to your email).
+
+### Putting a map on the Philippines map
+Add `coords: [latitude, longitude]` to any map or challenge day, for example `coords: [10.745, 124.795],`.
+Right-click a spot in Google Maps to copy its coordinates. Maps in Leyte appear in the zoomed Leyte box.
+Leave `coords` out for national or world maps.
+
+### After editing app.js or style.css
+Change the `?v=3` numbers in `index.html` to a new number (for example `?v=4`) so phones load the new version right away.

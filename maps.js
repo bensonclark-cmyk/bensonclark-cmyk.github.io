@@ -6,16 +6,40 @@
 window.SITE = {
   name: "Benson Clark B. Dagalea",
   role: "Geodetic Engineering student and GIS mapper, Visayas State University",
+  headline: "I turn survey, satellite and open data into clear, accurate maps.",
   intro: [
-    "I make hazard, land cover, coastal and survey maps using remote sensing, GIS and field data. Open to thesis and local government map commissions.",
-    "Based in Baybay City, Leyte. Expected graduation July 2027, licensure exam September 2027."
+    "I make hazard, land cover, coastal and location maps for research, coursework and thesis clients, working from Baybay City, Leyte. I'm open to commissions from students, researchers and local governments."
   ],
+  facts: ["Based in Baybay City, Leyte", "BS Geodetic Engineering, expected July 2027", "Licensure exam, September 2027", "DOST-SEI scholar"],
+
+  /* The five steps in "How a map gets made" */
+  process: [
+    { title: "Collect", text: "Field surveys, satellite imagery and open or agency data.", tools: ["GNSS", "Sentinel-2", "OpenStreetMap", "KoboToolbox"] },
+    { title: "Process", text: "Clean, georeference and bring every layer into one coordinate system.", tools: ["QGIS", "Google Earth Engine", "ESA SNAP", "WebODM"] },
+    { title: "Analyze", text: "Classification, hazard and multi-criteria analysis, land cover projection.", tools: ["PostGIS", "Python", "GeoSOS-FLUS", "PLUS"] },
+    { title: "Design", text: "Layout, legend, scale and sources arranged for the person reading it.", tools: ["QGIS layouts", "AutoCAD Civil 3D"] },
+    { title: "Deliver", text: "Print-ready maps, interactive web maps and the data behind them.", tools: ["PDF and PNG", "uMap", "Web maps"] }
+  ],
+
+  aboutLine: "Field survey training, university GIS work and freelance cartography, alongside four years of open mapping leadership.",
   experience: [
-    { when: "Jun to Jul 2026", what: "On-the-job training, 240 hours, at SMARTGeo Surveying and Geomatics and ISRAEL J.A. Surveying and Services. Topographic, as-built, relocation and static GNSS surveys in Metro Manila, Cavite, Pampanga and Davao City." },
-    { when: "Feb 2026", what: "GIS Operator (short-term), VSU Physical Plant Office." },
-    { when: "Aug 2025 to now", what: "Freelance GIS and cartography for thesis and local projects." },
-    { when: "2023 to 2026", what: "Viscan YouthMappers: Vice President for Internal Affairs, then President, then Committee Head. Organizer of VisGESC 2026." },
-    { when: "2022 to 2027", what: "BS Geodetic Engineering, Visayas State University. DOST-SEI JLSS scholar." }
+    { when: "Jun to Jul 2026", role: "On-the-job trainee, surveying", org: "SMARTGeo Surveying and Geomatics and ISRAEL J.A. Surveying and Services", place: "Metro Manila, Cavite, Pampanga and Davao City",
+      points: ["Topographic, as-built and relocation surveys", "Static GNSS surveys", "240 hours of field and office work"] },
+    { when: "Feb 2026", role: "GIS Operator (short-term)", org: "Physical Plant Office, Visayas State University", place: "Baybay City" },
+    { when: "Aug 2025 to now", role: "Freelance GIS and cartography", org: "Independent", place: "Baybay City",
+      points: ["Study area and location maps for thesis students", "Hazard, land cover and research maps with proper layout, legend and sources"] },
+    { when: "2023 to 2026", role: "Open mapping leadership", org: "Viscan YouthMappers, Visayas State University",
+      points: ["Vice President for Internal Affairs (2023 to 2024), President (2024 to 2025), Committee Head (2025 to 2026)", "Organized VisGESC 2026 at VSU in April 2026"] },
+    { when: "2022 to 2023", role: "Student leadership", org: "Visayas State University",
+      points: ["President, NSTP-CWTS", "Treasurer, League of Science Majors"] },
+    { when: "2022 to 2027", role: "BS Geodetic Engineering", org: "Visayas State University", place: "Baybay City",
+      points: ["DOST-SEI Junior Level Science Scholarship scholar", "Expected graduation July 2027"] }
+  ],
+  highlights: [
+    "Seagrass remote-sensing research note submitted to the Philippine Journal of Science (2026)",
+    "Built a bathymetric survey boat prototype with an ESP32, sonar, GPS and SD logging (2026)",
+    "Designed and delivered a GIS hazard-mapping lecture for nursing students (2026)",
+    "Participant, 3rd International Remote Sensing and Data Analytics Research Symposium, ISenseDATA 2026"
   ],
   credentials: [
     "Career Service Professional eligibility (CSC, 2025)",
@@ -23,15 +47,22 @@ window.SITE = {
     "Disaster Risk Reduction Youth Ambassador (Mapakalamidad.ph)",
     "Training: Using UAS and Cloud Computing for Resilient Communities (HELP.NGO and DroneDeploy, 2026)"
   ],
-  tools: ["QGIS", "Google Earth Engine", "ESA SNAP", "WebODM", "PostGIS", "Python", "GeoSOS-FLUS", "PLUS", "AutoCAD Civil 3D", "KoboToolbox", "HOT Tasking Manager", "uMap"],
-  services: [
-    { title: "Thesis and research maps", text: "Study area, land cover, hazard and suitability maps with proper layout, legend, scale and sources." },
-    { title: "Remote sensing and analysis", text: "Satellite image processing, change detection, land cover projection and multi-criteria analysis." },
-    { title: "Web maps and field data", text: "uMap and Tasking Manager projects, KoboToolbox forms and PostGIS databases." }
+  toolGroups: [
+    { name: "GIS and analysis", tools: ["QGIS", "PostGIS and PostgreSQL", "Python"] },
+    { name: "Remote sensing", tools: ["Google Earth Engine", "ESA SNAP", "GeoSOS-FLUS", "PLUS"] },
+    { name: "Survey and CAD", tools: ["AutoCAD Civil 3D", "LAMS e-SurveyPlan", "WebODM"] },
+    { name: "Field, web and hardware", tools: ["KoboToolbox", "HOT Tasking Manager", "uMap", "ESP32 prototyping"] }
   ],
-  contactText: "Tell me what the map is for, who will read it and when you need it.",
+  services: [
+    { title: "Thesis and research maps", text: "Study area, location, land cover, hazard and suitability maps with proper layout, legend, scale and sources." },
+    { title: "Remote sensing and analysis", text: "Satellite image processing, classification, change detection, land cover projection and multi-criteria analysis." },
+    { title: "Web maps and field data", text: "Interactive web maps, uMap and Tasking Manager projects, KoboToolbox forms and PostGIS databases." }
+  ],
+  /* The checklist next to your email */
+  brief: ["Study area, or a pin on Google Maps", "What the map is for and who will read it", "Data you already have, if any", "Size, format and deadline"],
+  contactText: "Tell me what the map is for, who will read it and when you need it. I'll reply with a plan and a timeline.",
   email: "bensonclarkdagalea@gmail.com",
-  location: "Baybay City, Leyte, Philippines",
+  location: "Baybay City, Leyte, Philippines. Working with clients anywhere in the country.",
   links: [
     // { label: "LinkedIn", url: "https://www.linkedin.com/in/your-name" },
     // { label: "Facebook", url: "https://facebook.com/your-page" },
@@ -41,10 +72,13 @@ window.SITE = {
 
 /* ---------- YOUR MAPS (newest year shows first) ----------
    To add a map: copy one block, paste it below, change the text.
-   Fields you leave out are simply not shown. */
+   Fields you leave out are simply not shown.
+   coords: [latitude, longitude] puts the map on the Philippines map at the top.
+   Copy them from Google Maps (right-click a spot). Leave it out for national maps. */
 window.MAPS = [
   {
     title: "Remote Sensing-Based Map of Seagrass Extent and Condition Via Water-Adjusted Vegetation Index (WAVI) in Cuatro Islas, Leyte",
+    coords: [10.47, 124.68],
     year: 2026,
     category: "Coursework",
     image: "images/remote-sensing-based-map-of-seagrass-extent-and-co.jpg",
@@ -54,6 +88,7 @@ window.MAPS = [
   },
   {
     title: "Seismic Hazard Susceptibility Map of Ormoc City, Leyte (2025)",
+    coords: [11.01, 124.61],
     year: 2025,
     category: "Project",
     image: "images/seismic-hazard-susceptibility-map-of-ormoc-city-le.jpg",
@@ -64,6 +99,7 @@ window.MAPS = [
    ,
   {
     title: "Land Parcels Map of Poblacion Zone 1, Javier",
+    coords: [10.79, 124.94],
     year: 2026,
     category: "Coursework",
     data: "LGU Javier",
@@ -74,6 +110,7 @@ window.MAPS = [
    ,
   {
     title: "Land Cover Classification Map of Orion, Bataan",
+    coords: [14.62, 120.58],
     year: 2026,
     category: "Project",
     images: [
@@ -87,6 +124,7 @@ window.MAPS = [
   },
   {
     title: "Risk Assessment of Water Pipelines Exposed to Landslide Hazard and River Erosion in Visayas State University, Baybay",
+    coords: [10.745, 124.795],
     year: 2026,
     category: "Coursework",
     image: "images/vsu-water-pipeline-risk-assessment.jpg",
@@ -117,6 +155,7 @@ window.MAPS = [
   },
   {
     title: "Where the City Still Breathes: Map of the Remaining Vegetation in Metropolitan Manila",
+    coords: [14.6, 121.0],
     year: 2026,
     category: "Project",
     image: "images/metro-manila-remaining-vegetation.jpg",
@@ -127,6 +166,7 @@ window.MAPS = [
   },
   {
     title: "Location Map of Pagbanganan River Basin",
+    coords: [10.62, 124.87],
     year: 2026,
     category: "Location Map",
     image: "images/pagbanganan-river-basin-location-map.jpg",
@@ -136,6 +176,7 @@ window.MAPS = [
   },
   {
     title: "Map of Sitio Kagang and Sitio Tapusok, Brgy. Guadalupe (Utod), Baybay City",
+    coords: [10.738, 124.792],
     year: 2026,
     category: "Location Map",
     images: [
@@ -148,6 +189,7 @@ window.MAPS = [
   },
   {
     title: "Localized Vicinity Map of Taytay Falls in Brgy. Taytay, Majayjay, Laguna",
+    coords: [14.1, 121.49],
     year: 2026,
     category: "Location Map",
     image: "images/taytay-falls-vicinity-map.jpg",
@@ -157,6 +199,7 @@ window.MAPS = [
   },
   {
     title: "Geographical Map of Cathedral Cave in the Municipality of Hindang, Leyte",
+    coords: [10.43, 124.73],
     year: 2026,
     category: "Location Map",
     image: "images/cathedral-cave-hindang.jpg",
@@ -164,6 +207,7 @@ window.MAPS = [
   },
   {
     title: "Landslide Susceptibility Map of Barangay Buaya, Abuyog, Leyte",
+    coords: [10.7, 125.09],
     year: 2026,
     category: "Location Map",
     image: "images/buaya-landslide-susceptibility.jpg",
@@ -173,6 +217,7 @@ window.MAPS = [
   },
   {
     title: "Map of Selected Towns in Northwestern Leyte, Eastern Visayas",
+    coords: [10.95, 124.62],
     year: 2026,
     category: "Location Map",
     image: "images/northwestern-leyte-towns.jpg",
@@ -206,6 +251,7 @@ window.CHALLENGE = {
     {
       day: 3,
       title: "Topographic Morphology of Lake Danao",
+      coords: [11.07, 124.7],
       image: "images/challenge/day03.jpg",
       description: "Surrounding terrain in 50 m contours (563 to 1,000 m) and lake depth up to 85.8 m. Lake surface of 139.83 ha.",
       data: "OpenStreetMap contributors, IfSAR 5 m DEM, de la Cruz et al. (2024) Philipp. J. Sci. 153(2)"
@@ -220,18 +266,21 @@ window.CHALLENGE = {
     {
       day: 5,
       title: "Intervisibility Lines of Sight: Viewshed Analysis of VSU and Mt. Pangasugan",
+      coords: [10.75, 124.82],
       image: "images/challenge/day05.jpg",
       description: "What can be seen from the VSU Lower Main Gate compared with the summit of Mt. Pangasugan."
     },
     {
       day: 6,
       title: "Baybay City from Coarse to Fine Resolution",
+      coords: [10.68, 124.8],
       image: "images/challenge/day06.gif",
       description: "Satellite imagery of Baybay City sharpening from coarse to fine pixels."
     },
     {
       day: 7,
       title: "Within Walking Reach",
+      coords: [10.745, 124.795],
       image: "images/challenge/day07.jpg",
       description: "Areas within a 10-minute walk from four starting points on the VSU campus: Upper Main Gate, Library, Market and Admin Building."
     },
@@ -245,6 +294,7 @@ window.CHALLENGE = {
     {
       day: 9,
       title: "Land Cover Change in the Pagbanganan River Basin",
+      coords: [10.62, 124.87],
       image: "images/challenge/day09.gif",
       description: "Urban, agricultural, forest and water cover across the Pagbanganan River Basin, Baybay City, shown as an animation."
     },
@@ -273,12 +323,14 @@ window.CHALLENGE = {
     {
       day: 13,
       title: "Metro Manila Road Network",
+      coords: [14.6, 121.0],
       image: "images/challenge/day13.gif",
       description: "Animated road network of Metro Manila."
     },
     {
       day: 14,
       title: "Map / Territory: Visayas State University, Baybay City, Leyte",
+      coords: [10.745, 124.795],
       image: "images/challenge/day14.jpg",
       description: "OSM building footprints and roads laid over aerial imagery of the VSU campus, showing where the map meets the territory.",
       data: "OpenStreetMap contributors, DGE"

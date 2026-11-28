@@ -3,31 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maps and geospatial work</title>
-<meta name="description" content="Map portfolio: hazard, land cover, coastal and survey maps.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=202611270112">
+<title>Benson Clark B. Dagalea, maps and geospatial work</title>
+<meta name="description" content="Map portfolio: hazard, land cover, coastal and location maps from Baybay City, Leyte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div class="wrap">
-<header><a class="brand" href="#top" id="name">Name</a>
-<nav aria-label="Main"><a href="#work">Work</a><a href="#challenge">30 Day Map Challenge</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<header class="top">
+  <a class="brand" href="#top" id="name">Benson Clark B. Dagalea</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#challenge">Map challenge</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
 <main id="top">
-<section class="intro"><p class="soft" id="role"></p><div id="intro"></div></section>
-<section id="work"><h2>Work</h2><div class="chips" id="chips"></div><div id="works"></div></section>
-<section id="challenge"><h2 id="ctitle">30 Day Map Challenge</h2><p class="soft" id="cintro"></p><div class="days" id="days"></div></section>
-<section id="about"><h2>About</h2>
-<div class="cols"><div><h3>Experience</h3><ul class="rows" id="exp"></ul></div>
-<div><h3>Credentials</h3><ul class="plain" id="cred"></ul><h3>Tools</h3><p id="tools"></p></div></div></section>
-<section><h2>Commissions</h2><div class="cols" id="svc"></div></section>
-<section id="contact"><h2>Contact</h2><p id="ctext"></p><p><a id="email" href="#"></a></p><p class="soft" id="loc"></p><p id="links"></p></section>
+<section class="hero">
+  <div class="hero-text">
+    <p class="role" id="role"></p>
+    <h1 id="headline"></h1>
+    <div id="intro" class="lede"></div>
+    <ul class="facts" id="facts"></ul>
+    <div class="ctas"><a class="btn solid" href="#work">See the maps</a><a class="btn" href="#contact">Commission a map</a></div>
+  </div>
+  <figure class="mapfig" id="mapfig">
+    <div class="mapbox" id="mapbox"></div>
+    <figcaption>
+      <span id="mapcap"></span>
+      <span class="key"><i class="k-dot"></i>Portfolio map <i class="k-ring"></i>Challenge day</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="glance" aria-label="Portfolio at a glance">
+  <div class="g-block">
+    <h3>Maps in this portfolio</h3>
+    <p class="g-num" id="g-maps"></p>
+    <div class="stack" id="g-stack" role="img"></div>
+    <ul class="g-legend" id="g-legend"></ul>
+  </div>
+  <div class="g-block">
+    <h3>30 Day Map Challenge</h3>
+    <p class="g-num" id="g-days"></p>
+    <div class="ticks" id="g-ticks" role="img"></div>
+    <p class="g-note" id="g-daynote"></p>
+  </div>
+  <div class="g-block">
+    <h3>Toolkit</h3>
+    <p class="g-num" id="g-tools"></p>
+    <div class="stack" id="g-toolstack" role="img"></div>
+    <ul class="g-legend" id="g-toollegend"></ul>
+  </div>
+</section>
+
+<section id="work">
+  <div class="sec-head"><h2>Work</h2><p>Coursework, research projects and location maps, newest first. Open a map for its data, method and full image.</p></div>
+  <div class="chips" id="chips"></div>
+  <div id="works"></div>
+</section>
+
+<section id="challenge">
+  <div class="sec-head"><h2 id="ctitle">30 Day Map Challenge</h2><p id="cintro"></p></div>
+  <div class="days" id="days"></div>
+</section>
+
+<section id="process">
+  <div class="sec-head"><h2>How a map gets made</h2><p>Every map here goes through the same five steps, from raw data to a finished layout.</p></div>
+  <ol class="flow" id="flow"></ol>
+</section>
+
+<section id="about">
+  <div class="sec-head"><h2>Experience</h2><p id="aboutline"></p></div>
+  <ol class="timeline" id="exp"></ol>
+  <div class="cols">
+    <div><h3 class="sub">Highlights</h3><ul class="ticklist" id="hl"></ul></div>
+    <div><h3 class="sub">Credentials</h3><ul class="ticklist" id="cred"></ul></div>
+  </div>
+  <h3 class="sub">Toolkit</h3>
+  <div class="toolgroups" id="toolgroups"></div>
+</section>
+
+<section id="services">
+  <div class="sec-head"><h2>Commissions</h2><p>For thesis students, researchers and local offices that need a map that is correct first and good-looking second.</p></div>
+  <div class="svc" id="svc"></div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="c-main">
+    <h2>Let’s make your map</h2>
+    <p id="ctext"></p>
+    <a class="mail" id="email" href="#"></a>
+    <p class="soft" id="loc"></p>
+    <p class="links" id="links"></p>
+  </div>
+  <div class="c-brief" id="briefbox"><h3>What to include in your message</h3><ol id="brief"></ol></div>
+</section>
 </main>
 <footer class="soft" id="foot"></footer>
 </div>
+
 <dialog id="dlg" aria-label="Map details"><div class="dgrid"><div class="dfig" id="dfig"></div>
 <div class="dside"><div id="dinfo"></div><div class="dnav"><button id="prev">Previous</button><button id="next">Next</button><button id="close">Close</button></div></div></div></dialog>
 <noscript><p class="wrap">Turn on JavaScript to see the portfolio.</p></noscript>
-<script src="maps.js?v=202611270112"></script>
-<script src="app.js?v=202611270112"></script>
+<script src="ph.js?v=3"></script>
+<script src="maps.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
