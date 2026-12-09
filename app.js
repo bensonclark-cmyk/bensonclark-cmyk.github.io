@@ -50,35 +50,34 @@ var allMaps=M.slice().sort(function(a,b){return Number(b.year)-Number(a.year)}).
 var done=(C.days||[]).slice().sort(function(a,b){return a.day-b.day}).map(function(d){return Object.assign({},d,{when:'Day '+d.day+', #30DayMapChallenge'+(C.year?' '+C.year:'')})});
 
 
-var cat='All';
-function works(){var box=$('works');box.textContent='';
-var shown=allMaps.filter(function(m){return cat==='All'||m.category===cat});
-var years=[];shown.forEach(function(m){if(years.indexOf(m.year)<0)years.push(m.year)});
-years.forEach(function(y){var g=e('div','yr');g.appendChild(e('h3',null,y));var grid=e('div','grid');
-shown.forEach(function(m,i){if(m.year!==y)return;var c=e('div','card'),l=imgs(m),k=0,msg=(m.link||m.embed)?'Interactive map':null;
+/* work: one block per category, 3 maps shown, "Show all" reveals the rest */
+var PER=3;
+function card(m,list,i){var c=e('div','card'),l=imgs(m),k=0,msg=(m.link||m.embed)?'Interactive map':null;
 c.setAttribute('role','button');c.tabIndex=0;
 var t=e('div','thumb'),cv=e('div','cv');function cover(n){cv.textContent='';cv.appendChild(pic(l[n]&&l[n].src,m.title,msg))}cover(0);t.appendChild(cv);
 if(l.length>1){var d=e('div','dots');function go(n){k=(n+l.length)%l.length;cover(k);each(d.children,function(z,j){z.setAttribute('aria-current',j===k)})}
 l.forEach(function(x,n){var b=e('button');b.type='button';b.setAttribute('aria-label','Show image '+(n+1)+' of '+l.length);b.setAttribute('aria-current',n===0);b.onclick=function(ev){ev.stopPropagation();go(n)};d.appendChild(b)});
 t.appendChild(d);t.classList.add('multi');swipe(t,function(dir){go(k+dir)})}
 c.appendChild(t);c.appendChild(e('strong',null,m.title));
-if(m.category){var tg=e('span','tag');var ic=e('i');ic.style.background=catColor(m.category);tg.appendChild(ic);tg.appendChild(document.createTextNode(m.category+(l.length>1?', '+l.length+' sheets':'')+(m.link?', interactive':'')));c.appendChild(tg)}
-c.onclick=function(){if(t._swiped&&Date.now()-t._swiped<500)return;show(shown,i,k)};
-c.onkeydown=function(ev){if(ev.target===c&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();show(shown,i,k)}};
-grid.appendChild(c)});
-g.appendChild(grid);box.appendChild(g)})}
-if(cats.length>1)['All'].concat(cats).forEach(function(c){var b=e('button');b.type='button';b.textContent=c;b.appendChild(e('span',null,c==='All'?M.length:M.filter(function(m){return m.category===c}).length));b.setAttribute('aria-pressed',c===cat);
-b.onclick=function(){cat=c;each($('chips').children,function(x){x.setAttribute('aria-pressed',x===b)});works()};$('chips').appendChild(b)});
-works();
+var meta=[m.year];if(l.length>1)meta.push(l.length+' sheets');if(m.link)meta.push('interactive');
+c.appendChild(e('span','tag',meta.join(', ')));
+c.onclick=function(){if(t._swiped&&Date.now()-t._swiped<500)return;show(list,i,k)};
+c.onkeydown=function(ev){if(ev.target===c&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();show(list,i,k)}};
+return c}
+(function(){var box=$('works');
+var groups=cats.slice();if(allMaps.some(function(m){return !m.category}))groups.push('');
+groups.forEach(function(cname){
+  var list=allMaps.filter(function(m){return (m.category||'')===cname});if(!list.length)return;
+  var g=e('div','cat');var h=e('div','cat-head');h.appendChild(e('h3',null,cname||'Other maps'));h.appendChild(e('span',null,list.length+(list.length>1?' maps':' map')));g.appendChild(h);
+  var grid=e('div','grid');list.forEach(function(m,i){var c=card(m,list,i);if(i>=PER)c.classList.add('more');grid.appendChild(c)});g.appendChild(grid);
+  if(list.length>PER){var b=e('button','showall');b.type='button';b.setAttribute('aria-expanded','false');
+    function label(open){b.textContent=open?'Show less':'Show all '+list.length+' '+(cname||'maps')}label(false);
+    b.onclick=function(){var open=g.classList.toggle('open');b.setAttribute('aria-expanded',open);label(open);if(!open)g.scrollIntoView({behavior:'smooth',block:'start'})};
+    g.appendChild(b)}
+  box.appendChild(g)});
+})();
 
 /* challenge grid */
-/* showcase beside the intro: SITE.showcase lists image paths; each opens its map */
-(function(){var box=$('showcase'),list=S.showcase||[];
-var pool=allMaps.map(function(m,i){return{m:m,items:allMaps,i:i}}).concat(done.map(function(d,i){return{m:d,items:done,i:i}}));
-if(!list.length){box.remove();document.querySelector('.hero').classList.add('solo');return}
-list.slice(0,4).forEach(function(src){var hit=null,gi=0;pool.forEach(function(p){imgs(p.m).forEach(function(x,k){if(!hit&&x.src===src){hit=p;gi=k}})});
-var b=e(hit?'button':'div','tile');if(hit){b.type='button';b.setAttribute('aria-label','Open '+hit.m.title);b.onclick=function(){show(hit.items,hit.i,gi)}}
-var im=e('img');im.src=src;im.alt='';im.loading='eager';im.onerror=function(){b.remove()};b.appendChild(im);box.appendChild(b)})})();
 
 $('ctitle').textContent=C.title||'#30DayMapChallenge';
 for(var n=1;n<=30;n++){(function(n){var idx=-1;done.forEach(function(d,j){if(d.day===n)idx=j});var c;
@@ -113,7 +112,7 @@ var nav=$('nav'),menu=$('menu');menu.onclick=function(){var o=nav.classList.togg
 
 /* gentle fade-in as sections scroll into view */
 if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  var els=document.querySelectorAll('main section .wrap>*, .showcase-wrap');
+  var els=document.querySelectorAll('main section .wrap>*, .cat');
   var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
   each(els,function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight)return;el.classList.add('reveal');io.observe(el)});
 }
