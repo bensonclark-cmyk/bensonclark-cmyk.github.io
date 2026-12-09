@@ -1,7 +1,7 @@
 /* Builds the page from maps.js. You normally never edit this file. */
 (function(){
 var S=window.SITE||{},M=window.MAPS||[],C=window.CHALLENGE||{days:[]};
-var PALETTE=['var(--accent)','var(--sea)','var(--sand)','var(--soft)','var(--land-edge)'];
+var PALETTE=['var(--c1)','var(--c2)','var(--c3)','var(--c4)'];
 function $(i){return document.getElementById(i)}
 function e(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
 function svg(t,a){var n=document.createElementNS('http://www.w3.org/2000/svg',t);for(var k in a)n.setAttribute(k,a[k]);return n}
@@ -97,11 +97,24 @@ li.appendChild(b);$('exp').appendChild(li)});
 (S.toolGroups||[{name:'Tools',tools:S.tools||[]}]).forEach(function(gr,i){var d=e('div');var h=e('h4');var ic=e('i');ic.style.background=PALETTE[i%PALETTE.length];h.appendChild(ic);h.appendChild(document.createTextNode(gr.name));d.appendChild(h);var w=e('div');gr.tools.forEach(function(t){w.appendChild(e('span',null,t))});d.appendChild(w);$('toolgroups').appendChild(d)});
 
 /* services and contact */
-(S.services||[]).forEach(function(x){var d=e('div');d.appendChild(e('h3',null,x.title));d.appendChild(e('p',null,x.text));$('svc').appendChild(d)});
+var ICONS=['<svg viewBox="0 0 24 24"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>',
+'<svg viewBox="0 0 24 24"><path d="M5.5 14.5l4 4M3 17l4-4 4 4-4 4zM13 11l4-4 4 4-4 4zM10.5 13.5l3-3"/><path d="M16 3a5 5 0 0 1 5 5"/></svg>',
+'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9z"/></svg>'];
+(S.services||[]).forEach(function(x,i){var d=e('div');var ic=e('div','ic');ic.innerHTML=ICONS[i%ICONS.length];d.appendChild(ic);d.appendChild(e('h3',null,x.title));d.appendChild(e('p',null,x.text));$('svc').appendChild(d)});
 $('ctext').textContent=S.contactText||'';
 (S.brief||[]).forEach(function(x){$('brief').appendChild(e('li',null,x))});if(!(S.brief||[]).length)$('briefbox').remove();
 $('email').textContent=S.email||'';$('email').href='mailto:'+(S.email||'');
 $('loc').textContent=S.location||'';
 (S.links||[]).forEach(function(l){var a=e('a',null,l.label);a.href=l.url;a.target='_blank';a.rel='noopener';$('links').appendChild(a)});
 $('foot').textContent='© '+new Date().getFullYear()+' '+S.name+'. Data sources and credits are listed on each map.';
+
+/* frosted nav border once you scroll */
+var nav=$('nav'),menu=$('menu');menu.onclick=function(){var o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};each(document.querySelectorAll('#links-nav a'),function(x){x.addEventListener('click',function(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');document.body.style.overflow=''})});function onScroll(){nav.classList.toggle('scrolled',window.scrollY>8)}window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* gentle fade-in as sections scroll into view */
+if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var els=document.querySelectorAll('main section .wrap>*, .showcase-wrap');
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+  each(els,function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight)return;el.classList.add('reveal');io.observe(el)});
+}
 })();
