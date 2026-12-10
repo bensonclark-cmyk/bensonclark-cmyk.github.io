@@ -267,3 +267,7 @@ dt{color:var(--soft)}dd{margin:0}
 .cat.open .showall::after{content:""}
 @media (min-width:835px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){.cat+.cat{margin-top:52px}.cat-head h3{font-size:23px}.cat-head span{font-size:13px}.showall{font-size:16px;margin-top:20px}}
+
+/* pop-up image sharpens when the full map arrives */
+.dmain img.loading{filter:blur(6px);transition:filter .3s}
+.dmain img{transition:filter .3s}

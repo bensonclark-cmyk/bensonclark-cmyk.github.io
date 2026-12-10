@@ -72,3 +72,10 @@ Leave `coords` out for national or world maps.
 
 ### After editing app.js or style.css
 Change the `?v=3` numbers in `index.html` to a new number (for example `?v=4`) so phones load the new version right away.
+
+## Fast-loading previews (December 2026)
+The grid shows small previews from `images/thumbs/`; the full map loads only when someone opens it.
+- You don't make previews yourself. After you upload a map image, GitHub's **Actions** tab runs "Make map previews"
+  and adds the preview within a minute or two.
+- Until the preview exists, the site simply shows the full image, so nothing breaks.
+- To rebuild all previews by hand: Actions, then "Make map previews", then "Run workflow".

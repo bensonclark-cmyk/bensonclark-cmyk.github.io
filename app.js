@@ -5,7 +5,15 @@ var PALETTE=['var(--c1)','var(--c2)','var(--c3)','var(--c4)'];
 function $(i){return document.getElementById(i)}
 function e(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
 function svg(t,a){var n=document.createElementNS('http://www.w3.org/2000/svg',t);for(var k in a)n.setAttribute(k,a[k]);return n}
-function pic(src,alt,msg){msg=msg||'Image not added yet';if(!src)return e('div','noimg',msg);var i=e('img');i.alt=alt||'';i.loading='lazy';i.onerror=function(){i.replaceWith(e('div','noimg',msg))};i.src=src;return i}
+/* small previews live in images/thumbs/ (same name, .webp); if one is missing the full image is used */
+function thumbOf(src){return /^images\/(?!thumbs\/)/.test(src)?'images/thumbs/'+src.slice(7).replace(/\.[^.\/]+$/,'.webp'):src}
+function pic(src,alt,msg,full){msg=msg||'Image not added yet';if(!src)return e('div','noimg',msg);var i=e('img');i.alt=alt||'';i.decoding='async';
+if(!full)i.loading='lazy';var first=full?src:thumbOf(src),tried=first===src;
+i.onerror=function(){if(!tried){tried=true;i.src=src}else i.replaceWith(e('div','noimg',msg))};i.src=first;return i}
+/* in the pop-up: show the preview at once, then swap in the full image when it has loaded */
+function fullPic(src,alt,msg){if(!src)return e('div','noimg',msg||'Image not added yet');var i=pic(src,alt,msg);i.loading='eager';i.classList.add('loading');
+var big=new Image();big.decoding='async';big.onload=function(){i.src=src;i.classList.remove('loading')};big.onerror=function(){i.classList.remove('loading')};big.src=src;return i}
+function preload(m){var l=m&&imgs(m);if(l&&l[0]){var p=new Image();p.src=l[0].src}}
 function imgs(m){var a=m.images||(m.image?[m.image]:[]);return a.map(function(x){return typeof x==='string'?{src:x}:x})}
 function swipe(el,fn){var x0=null,y0=0;el.addEventListener('touchstart',function(ev){if(ev.touches.length!==1){x0=null;return}x0=ev.touches[0].clientX;y0=ev.touches[0].clientY},{passive:true});el.addEventListener('touchend',function(ev){if(x0===null)return;var p=ev.changedTouches[0],dx=p.clientX-x0,dy=p.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){el._swiped=Date.now();fn(dx<0?1:-1)}})}
 function each(a,f){Array.prototype.forEach.call(a||[],f)}
@@ -27,7 +35,7 @@ var dlg=$('dlg'),cur=[],ix=0,gi=0;
 function show(items,i,g){cur=items;ix=i;gi=g||0;var m=items[i],list=imgs(m),info=$('dinfo'),fig=$('dfig'),pick=list[gi]||{};
 fig.textContent='';var main=e('div','dmain');
 if(m.embed){var fr=e('iframe');fr.src=m.embed;fr.title=m.title;fr.loading='lazy';fr.setAttribute('allowfullscreen','');main.appendChild(fr)}
-else main.appendChild(pic(pick.src,m.title,m.link?'Interactive map':null));
+else main.appendChild(fullPic(pick.src,m.title,m.link?'Interactive map':null));
 fig.appendChild(main);
 if(list.length>1&&!m.embed){main.classList.add('multi');swipe(main,function(dir){show(cur,ix,(gi+dir+list.length)%list.length)})}
 if(pick.caption)fig.appendChild(e('p','cap',pick.caption));
@@ -38,7 +46,7 @@ var dl=e('dl');[['Data',m.data],['CRS',m.crs],['Tools',m.tools]].forEach(functio
 if(dl.children.length)info.appendChild(dl);
 if(m.link){var a=e('a',null,'Open interactive map');a.href=m.link;a.target='_blank';a.rel='noopener';info.appendChild(a)}
 $('prev').disabled=i===0;$('next').disabled=i===items.length-1;
-if(!dlg.open)dlg.showModal()}
+if(!dlg.open)dlg.showModal();setTimeout(function(){preload(items[i+1]);preload(items[i-1]);list.forEach(function(x,k){if(k!==gi){var p=new Image();p.src=x.src}})},400)}
 $('prev').onclick=function(){if(ix>0)show(cur,ix-1)};
 $('next').onclick=function(){if(ix<cur.length-1)show(cur,ix+1)};
 $('close').onclick=function(){dlg.close()};

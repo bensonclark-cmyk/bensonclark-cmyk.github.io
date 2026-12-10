@@ -5,7 +5,7 @@
 
 window.SITE = {
   name: "Benson Clark B. Dagalea",
-  role: "Geodetic Engineering student and GIS mapper, Visayas State University",
+  role: "Geodetic Engineering senior and GIS mapper, Visayas State University",
   headline: "I turn survey, satellite and open data into clear, accurate maps.",
   intro: [
     "I make hazard, land cover, coastal and location maps for research, coursework and thesis clients, working from Baybay City, Leyte. I'm open to commissions from students, researchers and local governments."
