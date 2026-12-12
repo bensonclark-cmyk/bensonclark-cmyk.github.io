@@ -29,7 +29,7 @@ window.SITE = {
   highlights: [
     "Seagrass remote-sensing research note submitted to the Philippine Journal of Science (2026)",
     "Built a bathymetric survey boat prototype with an ESP32, sonar, GPS and SD logging (2026)",
-    "Resource speaker, QGIS workshop for Biology (Landscape Ecology) students (2026)",
+    "Resource speaker, QGIS workshop for Ecology students (2026)",
     "Participant, 3rd International Remote Sensing and Data Analytics Research Symposium, ISenseDATA 2026"
   ],
   credentials: [
